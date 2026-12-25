@@ -661,12 +661,12 @@ function render(){
           formatter:p=>{const i=p[0].dataIndex;
             return d.names[i]+'<br/>消耗 <b>'+fmtMoney2(d.sp[i])+'</b>（占 '+d.pct[i].toFixed(1)+'%）'+
               '<br/>ROI <b style="color:'+roiHex(d.roi[i]/100)+'">'+d.roi[i].toFixed(1)+'%</b>';}},
-        grid:{left:78,right:100,top:10,bottom:16},
+        grid:{left:88,right:100,top:10,bottom:16},
         xAxis:{type:'value',...AXIS,
           axisLabel:{color:'#6b7787',fontSize:10,formatter:v=>'$'+(v>=1000?(v/1000).toFixed(0)+'k':v)}},
         yAxis:{type:'category',data:d.names.slice().reverse(),...AXIS,
           axisLabel:{fontSize:10.5,color:'#5a6472',interval:0,
-            formatter:v=>v.length>8?v.slice(0,8)+'…':v}},
+            formatter:v=>v.length>7?v.slice(0,7)+'…':v}},
         series:[{type:'bar',barMaxWidth:15,
           data:d.names.map((n,i)=>({value:d.sp[i],
             itemStyle:{color:d.roi[i]>=100?'#4caf82':'#e0736b',borderRadius:[0,3,3,0]}})).reverse(),
