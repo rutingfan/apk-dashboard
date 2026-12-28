@@ -495,7 +495,7 @@ function render(){
   const ths=[...A.byTheme.entries()].filter(x=>x[1].sp>0).sort((a,b)=>b[1].sp-a[1].sp).slice(0,10);
   mk('cTheme',{
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'},
-      formatter:p=>{const [th,d]=ths[p[0].dataIndex];const roi=d.sp?d.rv/d.sp:0;
+      formatter:p=>{const [th,d]=ths[ths.length-1-p[0].dataIndex];const roi=d.sp?d.rv/d.sp:0;
         return th+'<br/>消耗 <b>'+fmtMoney2(d.sp)+'</b><br/>ROI <b style="color:'+roiHex(roi)+'">'+(roi*100).toFixed(1)+'%</b>';}},
     grid:{left:118,right:58,top:10,bottom:16},
     xAxis:{type:'value',...AXIS},
@@ -690,7 +690,7 @@ function render(){
       }
       mk(id,{
         tooltip:{trigger:'axis',axisPointer:{type:'shadow'},
-          formatter:p=>{const i=p[0].dataIndex;
+          formatter:p=>{const i=d.names.length-1-p[0].dataIndex;
             return d.names[i]+'<br/>消耗 <b>'+fmtMoney2(d.sp[i])+'</b>（占 '+d.pct[i].toFixed(1)+'%）'+
               '<br/>ROI <b style="color:'+roiHex(d.roi[i]/100)+'">'+d.roi[i].toFixed(1)+'%</b>';}},
         grid:{left:88,right:100,top:10,bottom:16},
